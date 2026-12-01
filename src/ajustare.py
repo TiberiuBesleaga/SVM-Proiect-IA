@@ -10,7 +10,7 @@ def calculeaza_suma(a, y):
     return suma
 
 
-def ajustare(alpha, y, C):
+def ajustare(alpha, y,C , rng):
     a = alpha.copy()
     s = calculeaza_suma(a, y)
 
@@ -25,7 +25,7 @@ def ajustare(alpha, y, C):
             if y[i] == clasa and a[i] > 0:
                 candidati.append(i)
 
-        k = candidati[0]
+        k = rng.choice(candidati)
 
         if a[k] > abs(s):
             a[k] = a[k] - abs(s)
