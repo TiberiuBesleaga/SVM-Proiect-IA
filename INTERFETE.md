@@ -5,7 +5,7 @@ Tipuri standard folosite în tot proiectul:
 - `y`: `numpy.ndarray` de formă `(n,)` cu valori strict în `{-1.0, +1.0}`
 - `alpha`: `numpy.ndarray` de formă `(n,)`
 
-## Robert (`src/date.py`, `src/kernel.py`, `src/svm.py`)
+## A (`src/date.py`, `src/kernel.py`, `src/svm.py`)
 - `incarca_date(cale) -> X, y`
 - `esantion(X, y, n, seed) -> X, y`  # eșantionare stratificată
 - `kernel_liniar(a, b) -> float`
@@ -16,10 +16,10 @@ Tipuri standard folosite în tot proiectul:
 - `prezice(alpha, b, X_antr, y_antr, X_nou, kernel) -> y_pred`
 - `evalueaza(y, y_pred) -> acuratete, matrice_confuzie`
 
-## Cosmina (`src/algoritm_evolutiv.py`)
+## B (`src/algoritm_evolutiv.py`)
 - `Problema(functie_adaptare, numar_gene, domeniu, reparare=None)`
 - `Parametri(nr_cromozomi, p_incrucisare, p_mutatie, nr_generatii, dim_competitie=2)`
 - `algoritm_evolutiv(problema, parametri, seed) -> cel_mai_bun, istoric`
 
-## Tiberiu (`src/ajustare.py`, `src/main.py`)
+## C (`src/ajustare.py`, `src/main.py`)
 - `ajustare(alpha, y, C, rng) -> alpha`  # procedura din secțiunea V.C
