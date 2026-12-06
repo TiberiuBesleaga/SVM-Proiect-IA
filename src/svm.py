@@ -3,7 +3,13 @@ import numpy as np
 
 
 def fitness_dual(alpha: np.ndarray, Q: np.ndarray) -> float:
-    raise NotImplementedError
+    """
+    Calculează funcția obiectiv duală SVM (de maximizat):
+    W(alpha) = sum(alpha) - 0.5 * alpha^T * Q * alpha
+    """
+    termen_liniar = np.sum(alpha)
+    termen_patratic = 0.5 * np.dot(alpha, Q @ alpha)
+    return float(termen_liniar - termen_patratic)
 
 
 def calculeaza_b(
