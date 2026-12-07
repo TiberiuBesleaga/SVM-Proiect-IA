@@ -119,5 +119,31 @@ def mutatie(c, probabilitate, problema, rng):
     return c
 
 def algoritm_evolutiv(problema, parametri, seed):
-    """Ruleaza algoritmul si intoarce (cel_mai_bun, istoric)."""
-    raise NotImplementedError
+    """ Algoritmul evolutiv cu elitism """
+    rng = np.random.default_rng(seed)
+
+    populatie = initializare(problema, parametri, rng)
+    calcul_adaptare(populatie, problema)
+    istoric = []  # se completează la sarcina 10
+
+    for _ in range(parametri.nr_generatii):
+        # elitism 
+        populatie_noua = [cel_mai_adaptat(populatie)]
+
+        parinti = selectie_competitie(populatie, parametri.dim_competitie, rng)
+
+        copii = []
+        for i in range(0, len(parinti), 2):
+            if len(populatie_noua) + len(copii) >= parametri.nr_cromozomi:
+                break
+            c1, c2 = incrucisare(parinti[i], parinti[i + 1],
+                                 parametri.p_incrucisare, rng)
+            copii.append(mutatie(c1, parametri.p_mutatie, problema, rng))
+            copii.append(mutatie(c2, parametri.p_mutatie, problema, rng))
+
+        copii = copii[:parametri.nr_cromozomi - 1]
+
+        calcul_adaptare(copii, problema)
+        populatie = populatie_noua + copii
+
+    return cel_mai_adaptat(populatie), istoric
