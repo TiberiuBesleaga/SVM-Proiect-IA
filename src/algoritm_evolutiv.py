@@ -75,6 +75,16 @@ def initializare(problema, parametri, rng):
         populatie.append(Cromozom(valori))
     return populatie
 
+def calcul_adaptare(populatie, problema):
+    """Calculează adaptarea fiecărui cromozom din populație."""
+    for cromozom in populatie:
+        cromozom.adaptare = float(problema.functie_adaptare(cromozom.valori))
+    return populatie
+
+
+def cel_mai_adaptat(populatie):
+    """Cromozomul cu adaptarea cea mai mare"""
+    return max(populatie, key=lambda cr: cr.adaptare)
 
 def algoritm_evolutiv(problema, parametri, seed):
     """Ruleaza algoritmul si intoarce (cel_mai_bun, istoric)."""
