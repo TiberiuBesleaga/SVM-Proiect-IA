@@ -86,6 +86,15 @@ def cel_mai_adaptat(populatie):
     """Cromozomul cu adaptarea cea mai mare"""
     return max(populatie, key=lambda cr: cr.adaptare)
 
+def selectie_competitie(populatie, dim_competitie, rng):
+    """ 2 * N parinti, castigatori """
+    parinti = []
+    for _ in range(2 * len(populatie)):
+        indici = rng.choice(len(populatie), size=dim_competitie, replace=False)
+        competitie = [populatie[i] for i in indici]
+        parinti.append(cel_mai_adaptat(competitie))
+    return parinti
+
 def algoritm_evolutiv(problema, parametri, seed):
     """Ruleaza algoritmul si intoarce (cel_mai_bun, istoric)."""
     raise NotImplementedError
