@@ -2,24 +2,68 @@ import numpy as np
 
 
 class Problema:
+    """Problema de optimizare.
+
+    functie_adaptare(valori) -> de maximizat
+    numar_gene: dimensiunea problemei (cate gene are un cromozom)
+    domeniu: (minim, maxim), acelasi pentru toate genele
+    reparare(valori, rng) -> se apeleaza dupa initializare si dupa mutatie
+
+    """
 
     def __init__(self, functie_adaptare, numar_gene, domeniu, reparare=None):
-        raise NotImplementedError
+        minim, maxim = domeniu
+        if numar_gene < 1:
+            raise ValueError("numar_gene trebuie sa fie cel putin 1")
+        if minim >= maxim:
+            raise ValueError("domeniul trebuie sa aiba minim < maxim")
+
+        self.functie_adaptare = functie_adaptare
+        self.numar_gene = numar_gene
+        self.domeniu = (float(minim), float(maxim))
+        self.reparare = reparare
 
 
 class Parametri:
+    """Parametrii algoritmului.
+
+    dim_competitie: cati cromozomi diferiti participa la o competitie in selectie
+
+    """
 
     def __init__(self, nr_cromozomi, p_incrucisare, p_mutatie, nr_generatii,
                  dim_competitie=2):
-        raise NotImplementedError
+        if nr_cromozomi < 2:
+            raise ValueError("populatia trebuie sa aiba cel putin 2 cromozomi")
+        if not 0.0 <= p_incrucisare <= 1.0:
+            raise ValueError("p_incrucisare trebuie sa fie in [0, 1]")
+        if not 0.0 <= p_mutatie <= 1.0:
+            raise ValueError("p_mutatie trebuie sa fie in [0, 1]")
+        if nr_generatii < 1:
+            raise ValueError("nr_generatii trebuie sa fie cel putin 1")
+        if not 2 <= dim_competitie <= nr_cromozomi:
+            raise ValueError("dim_competitie trebuie sa fie intre 2 si nr_cromozomi")
+
+        self.nr_cromozomi = nr_cromozomi
+        self.p_incrucisare = p_incrucisare
+        self.p_mutatie = p_mutatie
+        self.nr_generatii = nr_generatii
+        self.dim_competitie = dim_competitie
 
 
 class Cromozom:
+    """Valorile genelor si adaptarea lor."""
 
     def __init__(self, valori):
-        raise NotImplementedError
+        # np.array face o copie: doi cromozomi nu impart niciodata acelasi vector, 
+        # deci mutatia unuia nu-l strica pe altul.
+        self.valori = np.array(valori, dtype=np.float64)
+        self.adaptare = None  # ptr mai tarziu
+
+    def __repr__(self):
+        return f"Cromozom(adaptare={self.adaptare}, valori={self.valori})"
 
 
 def algoritm_evolutiv(problema, parametri, seed):
-
+    """Ruleaza algoritmul si intoarce (cel_mai_bun, istoric)."""
     raise NotImplementedError
