@@ -152,3 +152,34 @@ def test_parametri_invalizi():
         Parametri(10, 0.9, 0.1, 10, dim_competitie=11)
     with pytest.raises(ValueError):
         Problema(sfera, 3, (5.0, -5.0))
+
+def test_istoricul_are_o_valoare_pe_generatie():
+    _, istoric = algoritm_evolutiv(problema_sfera(), Parametri(20, 0.9, 0.1, 30), seed=0)
+
+    assert len(istoric["maxim"]) == 31
+    assert len(istoric["mediu"]) == 31
+
+
+def test_istoricul_maxim_nu_scade_datorita_elitismului():
+    _, istoric = algoritm_evolutiv(problema_sfera(), Parametri(20, 0.9, 0.1, 50), seed=1)
+
+    maxim = np.array(istoric["maxim"])
+    assert np.all(np.diff(maxim) >= 0)
+    assert np.all(np.array(istoric["mediu"]) <= maxim + 1e-12)
+
+
+def test_istoricul_se_termina_cu_cel_mai_bun():
+    cel_mai_bun, istoric = algoritm_evolutiv(
+        problema_sfera(), Parametri(20, 0.9, 0.1, 30), seed=2)
+
+    assert istoric["maxim"][-1] == cel_mai_bun.adaptare
+
+
+def test_graficul_se_salveaza(tmp_path):
+    from src.algoritm_evolutiv import deseneaza_convergenta
+
+    _, istoric = algoritm_evolutiv(problema_sfera(), Parametri(20, 0.9, 0.1, 10), seed=0)
+    cale = deseneaza_convergenta(istoric, tmp_path / "B" / "convergenta.png")
+
+    assert cale.exists()
+    assert cale.stat().st_size > 0
