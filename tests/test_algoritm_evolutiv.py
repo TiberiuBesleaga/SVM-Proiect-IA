@@ -183,3 +183,40 @@ def test_graficul_se_salveaza(tmp_path):
 
     assert cale.exists()
     assert cale.stat().st_size > 0
+
+def test_acelasi_seed_da_acelasi_rezultat():
+    problema = problema_sfera()
+    parametri = Parametri(30, 0.9, 0.1, 40)
+
+    b1, istoric1 = algoritm_evolutiv(problema, parametri, seed=42)
+    b2, istoric2 = algoritm_evolutiv(problema, parametri, seed=42)
+
+    assert np.array_equal(b1.valori, b2.valori)
+    assert b1.adaptare == b2.adaptare
+    assert istoric1 == istoric2
+
+
+def test_seed_diferit_da_rulare_diferita():
+    problema = problema_sfera()
+    parametri = Parametri(30, 0.9, 0.1, 40)
+
+    b1, _ = algoritm_evolutiv(problema, parametri, seed=1)
+    b2, _ = algoritm_evolutiv(problema, parametri, seed=2)
+
+    assert not np.array_equal(b1.valori, b2.valori)
+
+
+def test_reproductibil_si_cu_reparare_si_generator_global_modificat():
+    def reparare(valori, rng):
+        return np.abs(valori) * rng.uniform(0.9, 1.0)
+
+    problema = Problema(sfera, 4, (-1.0, 1.0), reparare=reparare)
+    parametri = Parametri(20, 0.9, 0.1, 20)
+
+    np.random.seed(0)
+    b1, _ = algoritm_evolutiv(problema, parametri, seed=7)
+    np.random.seed(12345)
+    np.random.uniform(size=100)
+    b2, _ = algoritm_evolutiv(problema, parametri, seed=7)
+
+    assert np.array_equal(b1.valori, b2.valori)
