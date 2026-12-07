@@ -95,6 +95,21 @@ def selectie_competitie(populatie, dim_competitie, rng):
         parinti.append(cel_mai_adaptat(competitie))
     return parinti
 
+def incrucisare(p1, p2, probabilitate, rng):
+    """ Incrucisare aritmetica reala cu doi copii """
+    
+    if probabilitate < rng.uniform(0, 1):
+        # nu se face incrucisarea, se copiaza parintii in ordine aleatorie
+        if rng.uniform(0, 1) < 0.5:
+            return Cromozom(p1.valori), Cromozom(p2.valori)
+        else:
+            return Cromozom(p2.valori), Cromozom(p1.valori)
+
+    a = rng.uniform(0, 1)
+    c1 = Cromozom(a * p1.valori + (1 - a) * p2.valori)
+    c2 = Cromozom((1 - a) * p1.valori + a * p2.valori)
+    return c1, c2
+
 def algoritm_evolutiv(problema, parametri, seed):
     """Ruleaza algoritmul si intoarce (cel_mai_bun, istoric)."""
     raise NotImplementedError
