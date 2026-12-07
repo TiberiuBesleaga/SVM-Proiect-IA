@@ -118,13 +118,44 @@ def mutatie(c, probabilitate, problema, rng):
         c.valori = np.array(problema.reparare(c.valori, rng), dtype=np.float64)
     return c
 
+def inregistreaza(istoric, populatie):
+    """Adaugă în istoric adaptarea maximă și medie a populației curente."""
+    adaptari = [c.adaptare for c in populatie]
+    istoric["maxim"].append(max(adaptari))
+    istoric["mediu"].append(float(np.mean(adaptari)))
+
+
+def deseneaza_convergenta(istoric, cale, titlu="Convergența algoritmului evolutiv"):
+    """Desenează adaptarea maximă și medie pe generații și salvează
+    graficul într-un fisier.
+    """
+    from pathlib import Path
+    from matplotlib.figure import Figure
+
+    generatii = range(len(istoric["maxim"]))
+    fig = Figure(figsize=(8, 5))
+    ax = fig.subplots()
+    ax.plot(generatii, istoric["maxim"], label="adaptarea maximă")
+    ax.plot(generatii, istoric["mediu"], label="adaptarea medie")
+    ax.set_xlabel("Generația")
+    ax.set_ylabel("Adaptarea")
+    ax.set_title(titlu)
+    ax.grid(True, alpha=0.3)
+    ax.legend()
+
+    cale = Path(cale)
+    cale.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(cale, dpi=120, bbox_inches="tight")
+    return cale
+
 def algoritm_evolutiv(problema, parametri, seed):
     """ Algoritmul evolutiv cu elitism """
     rng = np.random.default_rng(seed)
 
     populatie = initializare(problema, parametri, rng)
     calcul_adaptare(populatie, problema)
-    istoric = []  # se completează la sarcina 10
+    istoric = {"maxim": [], "mediu": []}
+    inregistreaza(istoric, populatie)  # generatia 0, populatia initala
 
     for _ in range(parametri.nr_generatii):
         # elitism 
@@ -145,5 +176,6 @@ def algoritm_evolutiv(problema, parametri, seed):
 
         calcul_adaptare(copii, problema)
         populatie = populatie_noua + copii
+        inregistreaza(istoric, populatie)
 
     return cel_mai_adaptat(populatie), istoric

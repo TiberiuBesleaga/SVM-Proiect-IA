@@ -152,3 +152,71 @@ def test_parametri_invalizi():
         Parametri(10, 0.9, 0.1, 10, dim_competitie=11)
     with pytest.raises(ValueError):
         Problema(sfera, 3, (5.0, -5.0))
+
+def test_istoricul_are_o_valoare_pe_generatie():
+    _, istoric = algoritm_evolutiv(problema_sfera(), Parametri(20, 0.9, 0.1, 30), seed=0)
+
+    assert len(istoric["maxim"]) == 31
+    assert len(istoric["mediu"]) == 31
+
+
+def test_istoricul_maxim_nu_scade_datorita_elitismului():
+    _, istoric = algoritm_evolutiv(problema_sfera(), Parametri(20, 0.9, 0.1, 50), seed=1)
+
+    maxim = np.array(istoric["maxim"])
+    assert np.all(np.diff(maxim) >= 0)
+    assert np.all(np.array(istoric["mediu"]) <= maxim + 1e-12)
+
+
+def test_istoricul_se_termina_cu_cel_mai_bun():
+    cel_mai_bun, istoric = algoritm_evolutiv(
+        problema_sfera(), Parametri(20, 0.9, 0.1, 30), seed=2)
+
+    assert istoric["maxim"][-1] == cel_mai_bun.adaptare
+
+
+def test_graficul_se_salveaza(tmp_path):
+    from src.algoritm_evolutiv import deseneaza_convergenta
+
+    _, istoric = algoritm_evolutiv(problema_sfera(), Parametri(20, 0.9, 0.1, 10), seed=0)
+    cale = deseneaza_convergenta(istoric, tmp_path / "B" / "convergenta.png")
+
+    assert cale.exists()
+    assert cale.stat().st_size > 0
+
+def test_acelasi_seed_da_acelasi_rezultat():
+    problema = problema_sfera()
+    parametri = Parametri(30, 0.9, 0.1, 40)
+
+    b1, istoric1 = algoritm_evolutiv(problema, parametri, seed=42)
+    b2, istoric2 = algoritm_evolutiv(problema, parametri, seed=42)
+
+    assert np.array_equal(b1.valori, b2.valori)
+    assert b1.adaptare == b2.adaptare
+    assert istoric1 == istoric2
+
+
+def test_seed_diferit_da_rulare_diferita():
+    problema = problema_sfera()
+    parametri = Parametri(30, 0.9, 0.1, 40)
+
+    b1, _ = algoritm_evolutiv(problema, parametri, seed=1)
+    b2, _ = algoritm_evolutiv(problema, parametri, seed=2)
+
+    assert not np.array_equal(b1.valori, b2.valori)
+
+
+def test_reproductibil_si_cu_reparare_si_generator_global_modificat():
+    def reparare(valori, rng):
+        return np.abs(valori) * rng.uniform(0.9, 1.0)
+
+    problema = Problema(sfera, 4, (-1.0, 1.0), reparare=reparare)
+    parametri = Parametri(20, 0.9, 0.1, 20)
+
+    np.random.seed(0)
+    b1, _ = algoritm_evolutiv(problema, parametri, seed=7)
+    np.random.seed(12345)
+    np.random.uniform(size=100)
+    b2, _ = algoritm_evolutiv(problema, parametri, seed=7)
+
+    assert np.array_equal(b1.valori, b2.valori)
