@@ -63,6 +63,18 @@ class Cromozom:
     def __repr__(self):
         return f"Cromozom(adaptare={self.adaptare}, valori={self.valori})"
 
+def initializare(problema, parametri, rng):
+    """Populatia initiala, cu valori uniforme în domeniul genelor."""
+
+    minim, maxim = problema.domeniu
+    populatie = []
+    for _ in range(parametri.nr_cromozomi):
+        valori = rng.uniform(minim, maxim, size=problema.numar_gene)
+        if problema.reparare is not None:
+            valori = problema.reparare(valori, rng)
+        populatie.append(Cromozom(valori))
+    return populatie
+
 
 def algoritm_evolutiv(problema, parametri, seed):
     """Ruleaza algoritmul si intoarce (cel_mai_bun, istoric)."""
