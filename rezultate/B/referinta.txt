@@ -1,0 +1,2 @@
+W* (scikit-learn, kernel liniar, C=1.0) = 50.6961
+vectori suport = 73
