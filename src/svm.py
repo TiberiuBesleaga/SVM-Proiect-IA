@@ -60,10 +60,39 @@ def prezice(
     X_antr: np.ndarray,
     y_antr: np.ndarray,
     X_nou: np.ndarray,
-    kernel: Callable,
+    kernel: Callable[[np.ndarray, np.ndarray], float],
 ) -> np.ndarray:
-    raise NotImplementedError
+    """
+    Prezice etichetele (-1.0 sau +1.0) pentru exemplele din X_nou
+    folosind funcția de decizie f(x) = semn(sum(alpha_i * y_i * K(x_i, x)) + b).
+    """
+    X_eval = np.atleast_2d(X_nou)
+    m = X_eval.shape[0]
+    tol = 1e-7
+    indici_sv = np.where(alpha > tol)[0]
+
+    scoruri = np.full(m, b, dtype=np.float64)
+    for j in range(m):
+        suma = 0.0
+        for i in indici_sv:
+            suma += alpha[i] * y_antr[i] * kernel(X_antr[i], X_eval[j])
+        scoruri[j] += suma
+
+    return np.where(scoruri >= 0.0, 1.0, -1.0)
 
 
 def evalueaza(y: np.ndarray, y_pred: np.ndarray) -> tuple[float, np.ndarray]:
-    raise NotImplementedError
+    """
+    Calculează acuratețea și matricea de confuzie 2x2 în ordinea claselor [-1.0, +1.0]:
+    [[TN, FP],
+     [FN, TP]]
+    """
+    acuratete = float(np.mean(y == y_pred))
+
+    tn = int(np.sum((y == -1.0) & (y_pred == -1.0)))
+    fp = int(np.sum((y == -1.0) & (y_pred == 1.0)))
+    fn = int(np.sum((y == 1.0) & (y_pred == -1.0)))
+    tp = int(np.sum((y == 1.0) & (y_pred == 1.0)))
+
+    matrice_confuzie = np.array([[tn, fp], [fn, tp]], dtype=np.int64)
+    return acuratete, matrice_confuzie
