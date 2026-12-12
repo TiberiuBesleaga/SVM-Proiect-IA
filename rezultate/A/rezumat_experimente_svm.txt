@@ -1,0 +1,95 @@
+======================================================================
+Configurație: kernel=liniar | C=0.5 | n=400 | seed=42
+----------------------------------------------------------------------
+[scikit-learn SVC]  W(alpha)= 32.8241 | b= -1.3459 | SV= 87 | Acuratețe=0.9350
+Matrice confuzie sklearn:
+[[214   9]
+ [ 17 160]]
+[EA-SVM b=standard] W(alpha)=-1589.4088 | b= -6.6399 | SV=341 | Acuratețe=0.9125
+Matrice confuzie EA-SVM (standard):
+[[209  14]
+ [ 21 156]]
+[EA-SVM b=articol ] W(alpha)=-1589.4088 | b=  3.6841 | SV=341 | Acuratețe=0.9175
+Matrice confuzie EA-SVM (articol):
+[[205  18]
+ [ 15 162]]
+
+======================================================================
+Configurație: kernel=liniar | C=1.0 | n=400 | seed=42
+----------------------------------------------------------------------
+[scikit-learn SVC]  W(alpha)= 62.1761 | b= -1.8564 | SV= 81 | Acuratețe=0.9375
+Matrice confuzie sklearn:
+[[214   9]
+ [ 16 161]]
+[EA-SVM b=standard] W(alpha)=-7187.3618 | b=-18.1496 | SV=368 | Acuratețe=0.9050
+Matrice confuzie EA-SVM (standard):
+[[202  21]
+ [ 17 160]]
+[EA-SVM b=articol ] W(alpha)=-7187.3618 | b= -8.9097 | SV=368 | Acuratețe=0.9025
+Matrice confuzie EA-SVM (articol):
+[[199  24]
+ [ 15 162]]
+
+======================================================================
+Configurație: kernel=liniar | C=5.0 | n=400 | seed=42
+----------------------------------------------------------------------
+[scikit-learn SVC]  W(alpha)=291.4014 | b= -2.1936 | SV= 77 | Acuratețe=0.9450
+Matrice confuzie sklearn:
+[[216   7]
+ [ 15 162]]
+[EA-SVM b=standard] W(alpha)=-162596.3697 | b=-88.7246 | SV=377 | Acuratețe=0.9025
+Matrice confuzie EA-SVM (standard):
+[[201  22]
+ [ 17 160]]
+[EA-SVM b=articol ] W(alpha)=-162596.3697 | b=-54.3854 | SV=377 | Acuratețe=0.8975
+Matrice confuzie EA-SVM (articol):
+[[198  25]
+ [ 16 161]]
+
+======================================================================
+Configurație: kernel=rbf | C=0.5 | n=400 | seed=42
+----------------------------------------------------------------------
+[scikit-learn SVC]  W(alpha)= 62.1971 | b= -0.1899 | SV=221 | Acuratețe=0.9500
+Matrice confuzie sklearn:
+[[215   8]
+ [ 12 165]]
+[EA-SVM b=standard] W(alpha)= 22.4146 | b= -0.3982 | SV=344 | Acuratețe=0.9125
+Matrice confuzie EA-SVM (standard):
+[[208  15]
+ [ 20 157]]
+[EA-SVM b=articol ] W(alpha)= 22.4146 | b= -0.3188 | SV=344 | Acuratețe=0.9075
+Matrice confuzie EA-SVM (articol):
+[[205  18]
+ [ 19 158]]
+
+======================================================================
+Configurație: kernel=rbf | C=1.0 | n=400 | seed=42
+----------------------------------------------------------------------
+[scikit-learn SVC]  W(alpha)= 91.3442 | b= -0.1857 | SV=192 | Acuratețe=0.9575
+Matrice confuzie sklearn:
+[[217   6]
+ [ 11 166]]
+[EA-SVM b=standard] W(alpha)=-44.9379 | b= -0.2936 | SV=385 | Acuratețe=0.9125
+Matrice confuzie EA-SVM (standard):
+[[202  21]
+ [ 14 163]]
+[EA-SVM b=articol ] W(alpha)=-44.9379 | b= -0.3268 | SV=385 | Acuratețe=0.9175
+Matrice confuzie EA-SVM (articol):
+[[204  19]
+ [ 14 163]]
+
+======================================================================
+Configurație: kernel=rbf | C=5.0 | n=400 | seed=42
+----------------------------------------------------------------------
+[scikit-learn SVC]  W(alpha)=197.4420 | b= -0.3694 | SV=181 | Acuratețe=0.9875
+Matrice confuzie sklearn:
+[[221   2]
+ [  3 174]]
+[EA-SVM b=standard] W(alpha)=-3788.3698 | b= -0.7803 | SV=375 | Acuratețe=0.9100
+Matrice confuzie EA-SVM (standard):
+[[205  18]
+ [ 18 159]]
+[EA-SVM b=articol ] W(alpha)=-3788.3698 | b= -0.0613 | SV=375 | Acuratețe=0.9050
+Matrice confuzie EA-SVM (articol):
+[[201  22]
+ [ 16 161]]
