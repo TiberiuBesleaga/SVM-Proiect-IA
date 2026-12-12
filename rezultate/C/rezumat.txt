@@ -1,0 +1,5 @@
+5 seed-uri: [1, 2, 3, 4, 5]
+acuratete_b_articol: medie 0.9180, abatere standard 0.0082
+acuratete_b_standard: medie 0.9180, abatere standard 0.0084
+vectori_suport: medie 395.2000, abatere standard 2.9496
+W: medie -392.5190, abatere standard 91.7870
